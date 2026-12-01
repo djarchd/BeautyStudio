@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BeautyStudio — простір догляду за обличчям і тілом, масажу та манікюру. Оберіть свій ритуал і час для себе."
+    />
+    <meta name="theme-color" content="#F5F1EB" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BeautyStudio — простір турботи про себе" />
+    <meta
+      property="og:description"
+      content="Догляд за обличчям і тілом, масаж та манікюр у спокійному ритмі."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+
+    <!-- Fonts: Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Fraunces Variable (Display) -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+
+    <!-- IBM Plex Sans Variable (UI) -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=IBMPlexSans:wght@300;400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBMPlexSans:wght@300;400;500;600&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+
+    <!-- JetBrains Mono (Code/Tabular) -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&display=swap"
+      />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBMPlexSans:wght@300;400;500;600&display=swap"
+      />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="/styles/main.css" />
+
+    <title>BeautyStudio — простір турботи про себе</title>
+  </head>
+  <body>
+    <!-- Skip link for accessibility -->
+    <a
+      href="#main"
+      class="sr-only focus-visible:not-sr-only btn btn-primary"
+      style="position: absolute; top: 1rem; left: 1rem; z-index: 9999"
+    >
+      Перейти до основного контенту
+    </a>
+
+    <!-- Header will be injected here -->
+    <header id="header" class="header" role="banner"></header>
+
+    <!-- Main content -->
+    <main id="main" role="main">
+      <!-- Page content injected here -->
+    </main>
+
+    <!-- Footer will be injected here -->
+    <footer id="footer" class="footer" role="contentinfo"></footer>
+
+    <!-- Mobile menu -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu"
+      role="dialog"
+      aria-label="Меню навігації"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Modal container -->
+    <div id="modal-container" aria-hidden="true"></div>
+
+    <!-- Toast container -->
+    <div
+      id="toast-container"
+      class="toast-container"
+      aria-live="polite"
+      aria-label="Сповіщення"
+    ></div>
+
+    <!-- Main application script -->
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>
