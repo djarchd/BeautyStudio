@@ -33,6 +33,7 @@ function $(selector: string, root: Document | HTMLElement = document): HTMLEleme
 function baseUrl(path: string): string {
   if (!path.startsWith('/') || path.startsWith('//')) return path;
   const base = BASE_PATH.endsWith('/') ? BASE_PATH : `${BASE_PATH}/`;
+  if (path === base.slice(0, -1) || path.startsWith(base)) return path;
   return `${base}${path.slice(1)}`;
 }
 
@@ -53,16 +54,21 @@ function applyBasePaths(root: Document | HTMLElement): void {
     }
     const style = element.getAttribute('style');
     if (style) {
-      element.setAttribute('style', style.replace(/url\((['"]?)\/([^/])/g, (_match, quote, rest) => `url(${quote}${baseUrl(`/${rest}`)}`));
+      element.setAttribute(
+        'style',
+        style.replace(/url\((['"]?)\/([^/])/g, (_match, quote, rest) => `url(${quote}${baseUrl(`/${rest}`)}`)
+      );
     }
   });
 }
 
 class ModalManager {
   private container = $('#modal-container')!;
+
   open(content: HTMLElement): void {
     this.container.replaceChildren(content);
   }
+
   close(): void {
     this.container.replaceChildren();
   }
@@ -70,12 +76,14 @@ class ModalManager {
 
 class ToastManager {
   private container = $('#toast-container')!;
+
   show(message: string, options: { type?: 'success' | 'error' | 'info'; title?: string } = {}): void {
     const toast = document.createElement('div');
     toast.className = `toast toast-${options.type ?? 'info'}`;
     toast.textContent = options.title ? `${options.title}: ${message}` : message;
     this.container.appendChild(toast);
   }
+
   success(message: string, title?: string): void { this.show(message, { type: 'success', title }); }
   error(message: string, title?: string): void { this.show(message, { type: 'error', title }); }
   info(message: string, title?: string): void { this.show(message, { type: 'info', title }); }
@@ -201,15 +209,24 @@ async function bootstrap(): Promise<void> {
   });
 
   document.addEventListener('click', event => {
+    if (!(event instanceof MouseEvent) || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
     const anchor = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
     if (!anchor) return;
     const href = anchor.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
 
-    const url = new URL(href, window.location.origin);
-    if (url.origin !== window.location.origin) return;
+    const url = new URL(href, window.location.href);
+    if (url.origin !== window.location.origin || !url.pathname.startsWith(BASE_PATH)) return;
 
-    event.preventEvent?.;
+    event.preventDefault();
+    window.history.pushState({}, '', url);
+    void loadPageModule(routePath(url.pathname));
+    if (url.hash) {
+      requestAnimationFrame(() => document.querySelector(url.hash)?.scrollIntoView());
+    } else {
+      window.scrollTo(0, 0);
+    }
   });
 }
 
