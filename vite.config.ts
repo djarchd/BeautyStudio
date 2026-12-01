@@ -24,7 +24,7 @@ function githubPages404(): Plugin {
 }
 
 export default defineConfig({
-  base: '/BeautyStudio/',
+  base,
   root: resolve(__dirname, 'src'),
   publicDir: resolve(__dirname, 'public'),
   plugins: [githubPages404()],
