@@ -127,6 +127,24 @@ export class App {
 
   setHeaderDarkMode(_isDark: boolean): void {}
 
+  navigate(path: string): void {
+    const url = new URL(baseUrl(path), window.location.href);
+    if (url.origin !== window.location.origin || !url.pathname.startsWith(BASE_PATH)) {
+      window.location.assign(url.href);
+      return;
+    }
+
+    window.history.pushState({}, '', url);
+    void (async () => {
+      await loadPageModule(routePath(url.pathname));
+      if (url.hash) {
+        document.querySelector(url.hash)?.scrollIntoView({ block: 'start' });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    })();
+  }
+
   private renderHeader(): void {
     const header = $('#header');
     if (!header) return;
@@ -220,13 +238,7 @@ async function bootstrap(): Promise<void> {
     if (url.origin !== window.location.origin || !url.pathname.startsWith(BASE_PATH)) return;
 
     event.preventDefault();
-    window.history.pushState({}, '', url);
-    void loadPageModule(routePath(url.pathname));
-    if (url.hash) {
-      requestAnimationFrame(() => document.querySelector(url.hash)?.scrollIntoView());
-    } else {
-      window.scrollTo(0, 0);
-    }
+    window.app.navigate(`${url.pathname}${url.search}${url.hash}`);
   });
 }
 
