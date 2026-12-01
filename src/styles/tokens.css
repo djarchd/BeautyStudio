@@ -1,0 +1,169 @@
+/* ==========================================================================
+   DESIGN TOKENS — BeautyStudio
+   Єдине джерело правди для всіх візуальних рішень
+   ========================================================================== */
+
+:root {
+  /* ===== Color: Neutral / Ink ===== */
+  --color-ink-900: #0d0c0c;
+  --color-ink-700: #1e1d1d;
+  --color-ink-500: #3a3939;
+  --color-ink-300: #6b6a6a;
+
+  /* ===== Color: Warm Stone (Dark surfaces) ===== */
+  --color-stone-900: #1a1816;
+  --color-stone-700: #2d2a27;
+  --color-stone-500: #5c5652;
+  --color-stone-300: #a8a098;
+
+  /* ===== Color: Parchment (Light surfaces) ===== */
+  --color-parchment-100: #f5f1eb;
+  --color-parchment-200: #e8e1d9;
+  --color-parchment-300: #d6cdc3;
+
+  /* ===== Color: Living Gold (Accent) ===== */
+  --color-gold-500: #c9a86c;
+  --color-gold-400: #d4b885;
+  --color-gold-600: #b09058;
+
+  /* ===== Color: Semantic ===== */
+  --color-success: #6b8e5e;
+  --color-error: #a64d4d;
+  --color-focus: var(--color-gold-500);
+
+  /* ===== Color Aliases (Semantic usage) ===== */
+  --color-text-primary: var(--color-ink-900);
+  --color-text-secondary: var(--color-ink-700);
+  --color-text-muted: var(--color-ink-500);
+  --color-text-on-dark: var(--color-stone-300);
+  --color-text-on-dark-muted: var(--color-stone-500);
+
+  --color-bg-primary: var(--color-parchment-100);
+  --color-bg-elevated: var(--color-parchment-200);
+  --color-bg-dark: var(--color-stone-900);
+  --color-bg-card-dark: var(--color-stone-700);
+
+  --color-border-light: var(--color-parchment-300);
+  --color-border-dark: var(--color-stone-500);
+
+  --color-accent: var(--color-gold-500);
+  --color-accent-hover: var(--color-gold-400);
+  --color-accent-active: var(--color-gold-600);
+
+  /* ===== Typography ===== */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-ui: "IBMPlexSans", "system-ui", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Fluid type scale — clamp(min, preferred, max) */
+  --text-display-xl: clamp(3.5rem, 9vw, 8rem);
+  --text-display-lg: clamp(2.5rem, 6.5vw, 5rem);
+  --text-display-md: clamp(2rem, 5.5vw, 3.5rem);
+  --text-heading-lg: clamp(2.25rem, 3.5vw, 3rem);
+  --text-heading-md: clamp(1.75rem, 3vw, 2rem);
+  --text-heading-sm: clamp(1.375rem, 2.2vw, 1.5rem);
+  --text-body-lg: clamp(1.25rem, 1.8vw, 1.375rem);
+  --text-body-md: clamp(1.125rem, 1.3vw, 1.1875rem);
+  --text-body-sm: clamp(1rem, 1.1vw, 1.0625rem);
+  --text-caption: clamp(0.875rem, 1vw, 0.9375rem);
+  --text-overline: clamp(0.75rem, 0.9vw, 0.8125rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.15;
+  --leading-normal: 1.25;
+  --leading-relaxed: 1.6;
+  --leading-loose: 1.65;
+
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.01em;
+  --tracking-wider: 0.015em;
+  --tracking-overline: 0.15em;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ===== Spacing Scale (4px base) ===== */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+  --space-24: 6rem; /* 96px */
+  --space-32: 8rem; /* 128px */
+
+  /* Fluid spacing for sections */
+  --space-section-y: clamp(4rem, 10vh, 8rem);
+  --space-section-x: clamp(1.5rem, 4vw, 3rem);
+
+  /* ===== Container ===== */
+  --container-max: 72rem; /* 1152px */
+  --container-narrow: 48rem; /* 768px */
+  --container-wide: 88rem; /* 1408px */
+
+  /* ===== Border Radius ===== */
+  --radius-none: 0;
+  --radius-sm: 0.25rem; /* 4px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 1rem; /* 16px */
+  --radius-full: 9999px;
+
+  /* ===== Shadows (Functional only) ===== */
+  --shadow-dropdown: 0 0.5rem 1.5rem -0.5rem rgb(13 12 12 / 0.3);
+  --shadow-modal: 0 1rem 3rem -1rem rgb(13 12 12 / 0.4);
+  --shadow-tooltip: 0 0.25rem 0.75rem -0.25rem rgb(13 12 12 / 0.25);
+
+  /* ===== Transitions / Motion ===== */
+  --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --duration-instant: 50ms;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+
+  /* Transition presets */
+  --transition-micro:
+    transform var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+  --transition-base:
+    transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+  --transition-slow:
+    transform var(--duration-slow) var(--ease-out), opacity var(--duration-slow) var(--ease-out);
+
+  /* ===== Z-Index Scale ===== */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-tooltip: 600;
+  --z-toast: 700;
+
+  /* ===== Breakpoints (for JS reference) ===== */
+  --bp-sm: 40rem; /* 640px */
+  --bp-md: 48rem; /* 768px */
+  --bp-lg: 64rem; /* 1024px */
+  --bp-xl: 80rem; /* 1280px */
+  --bp-2xl: 96rem; /* 1536px */
+}
+
+/* ==========================================================================
+   MEDIA QUERY HELPERS (CSS-only usage via @media)
+   ========================================================================== */
+/* Use in nested CSS: @media (width >= 48rem) { ... } */
+/* Breakpoints: sm=40rem, md=48rem, lg=64rem, xl=80rem, 2xl=96rem */

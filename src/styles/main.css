@@ -1,0 +1,29 @@
+/* ==========================================================================
+   MAIN STYLESHEET — BeautyStudio
+   Single entry point for all styles
+   ========================================================================== */
+
+/* Design tokens (must be first) */
+@import "./tokens.css";
+
+/* Global reset, base, utilities */
+@import "./global.css";
+
+/* Motion principles */
+@import "./motion.css";
+
+/* Components */
+@import "./components.css";
+
+/* ==========================================================================
+   PAGE-SPECIFIC STYLES (import as needed per page)
+   ========================================================================== */
+
+/* @import './pages/home.css'; */
+/* @import './pages/services.css'; */
+/* @import './pages/about.css'; */
+/* @import './pages/contact.css'; */
+
+/* ==========================================================================
+   VENDOR / THIRD-PARTY OVERRIDES (if any)
+   ========================================================================== */
