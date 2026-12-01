@@ -1,0 +1,9 @@
+# Public Assets
+
+Place static assets here:
+- /og-image.jpg (1200x630) — Open Graph image
+- /hero-image.jpg (1920x1080) — Hero background image
+- /masters/*.jpg — Master portraits (400x500 recommended)
+- /avatars/*.jpg — Testimonial avatars (140x140)
+- /favicon.ico, /favicon.svg, /apple-touch-icon.png
+- /robots.txt, /sitemap.xml
